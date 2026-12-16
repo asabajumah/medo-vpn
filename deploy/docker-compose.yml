@@ -1,0 +1,11 @@
+services:
+  medo-api:
+    build: ../backend
+    restart: unless-stopped
+    env_file: ../backend/.env
+    volumes:
+      - medo-data:/app/data
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  medo-data:
