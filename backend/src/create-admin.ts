@@ -1,0 +1,3 @@
+import bcrypt from 'bcryptjs';import {randomUUID} from 'node:crypto';import {db} from './db';
+const [email,password]=process.argv.slice(2);if(!email||!password||password.length<14){console.error("Usage: npm run create-admin -- admin@example.com 'minimum-14-character-password'");process.exit(1);}
+const hash=bcrypt.hashSync(password,12);try{db.prepare('INSERT INTO users(id,email,password_hash,role,plan) VALUES(?,?,?,?,?)').run(randomUUID(),email.toLowerCase(),hash,'admin','admin');console.log('Admin created. Store credentials in a password manager.');}catch(e){console.error('Could not create admin (email may already exist).');process.exit(1);}
